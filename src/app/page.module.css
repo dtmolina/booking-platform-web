@@ -1,0 +1,27 @@
+.main {
+  padding-block: var(--vb-space-24);
+}
+.eyebrow {
+  color: var(--vb-brass);
+  font-size: var(--vb-text-subhead);
+  font-weight: var(--vb-weight-semibold);
+  letter-spacing: 0;
+  margin-bottom: var(--vb-space-4);
+}
+.title {
+  font-size: var(--vb-text-display);
+  letter-spacing: var(--vb-track-display);
+  font-weight: 700;
+  max-width: 14ch;
+}
+.lead {
+  margin-top: var(--vb-space-6);
+  max-width: 680px;
+  font-size: var(--vb-text-lead);
+  color: var(--vb-umber);
+}
+@media (max-width: 599px) {
+  .main {
+    padding-block: var(--vb-space-12);
+  }
+}
