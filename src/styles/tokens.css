@@ -1,0 +1,96 @@
+/*
+ * Design tokens from "Venue Booking Mockups & Specs" v1.2, values unchanged.
+ * This file is the single source of truth for colour, type, space and shape.
+ */
+:root {
+  /* Colour */
+  --vb-ivory: #f6f3ee;
+  --vb-sand: #ece6dc;
+  --vb-white: #ffffff;
+  --vb-ink: #1f1d1a;
+  --vb-charcoal: #3a3631;
+  --vb-umber: #4a453e;
+  --vb-taupe: #6b645a;
+  --vb-stone: #8a8378;
+  --vb-mist: #d9d2c6;
+  --vb-hairline: #ddd6ca;
+  --vb-brass: #876637;
+  --vb-brass-light: #c9a877;
+  --vb-on-dark-muted: #b5ada1;
+  --vb-status-pending: #74562b;
+  --vb-status-pending-bg: #f3ebdd;
+  --vb-status-confirmed: #3e6b48;
+  --vb-status-confirmed-bg: #e4ece3;
+  --vb-status-cancelled: #9a3b2e;
+  --vb-status-cancelled-bg: #f4e3df;
+  --vb-status-completed: #4a453e;
+  --vb-status-completed-bg: #ece6dc;
+  --vb-status-expired: #5e5a52;
+  --vb-status-expired-bg: #ece6dc;
+
+  /* Type */
+  --vb-font:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', var(--font-inter, 'Inter'),
+    'Helvetica Neue', Arial, sans-serif;
+  --vb-weight-regular: 400;
+  --vb-weight-medium: 500;
+  --vb-weight-semibold: 600;
+  --vb-text-display: clamp(44px, 6vw, 80px);
+  --vb-track-display: -0.035em;
+  --vb-text-title1: clamp(36px, 4.4vw, 56px);
+  --vb-track-title1: -0.03em;
+  --vb-text-title2: clamp(28px, 3vw, 40px);
+  --vb-track-title2: -0.025em;
+  --vb-text-title3: 21px;
+  --vb-track-title3: -0.015em;
+  --vb-text-lead: 21px;
+  --vb-text-body: 17px;
+  --vb-track-body: -0.01em;
+  --vb-text-callout: 15px;
+  --vb-text-subhead: 14px;
+  --vb-text-footnote: 13px;
+  --vb-text-caption: 12px;
+  --vb-leading-tight: 1.07;
+  --vb-leading-body: 1.47;
+
+  /* Space (4px base) */
+  --vb-space-1: 4px;
+  --vb-space-2: 8px;
+  --vb-space-3: 12px;
+  --vb-space-4: 16px;
+  --vb-space-5: 20px;
+  --vb-space-6: 24px;
+  --vb-space-8: 32px;
+  --vb-space-10: 40px;
+  --vb-space-12: 48px;
+  --vb-space-16: 64px;
+  --vb-space-20: 80px;
+  --vb-space-24: 96px;
+  --vb-space-30: 120px;
+
+  /* Layout and shape */
+  --vb-container: 1280px;
+  --vb-gutter: 40px; /* 24px < 1200px, 16px < 600px */
+  --vb-radius: 0;
+  --vb-border: 1px solid var(--vb-hairline);
+  --vb-border-strong: 1px solid var(--vb-ink);
+  --vb-shadow-float: 0 16px 40px rgba(31, 29, 26, 0.12);
+  --vb-control-h: 44px;
+  --vb-control-h-lg: 52px;
+  --vb-input-h: 46px;
+  --vb-focus: 2px solid var(--vb-brass);
+  --vb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --vb-dur-fast: 180ms;
+  --vb-dur-slide: 320ms;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --vb-gutter: 24px;
+  }
+}
+@media (max-width: 599px) {
+  :root {
+    --vb-gutter: 16px;
+  }
+}
