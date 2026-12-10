@@ -1,0 +1,809 @@
+/* Component library from the design spec, with the vb- prefix. */
+
+/* Type helpers ------------------------------------------------------------ */
+.vb-eyebrow {
+  color: var(--vb-brass);
+  font-size: var(--vb-text-callout);
+  font-weight: var(--vb-weight-semibold);
+  letter-spacing: 0;
+}
+.vb-dark .vb-eyebrow {
+  color: var(--vb-brass-light);
+}
+.vb-display {
+  font-size: var(--vb-text-display);
+  letter-spacing: var(--vb-track-display);
+  line-height: 1.04;
+}
+.vb-title1 {
+  font-size: var(--vb-text-title1);
+  letter-spacing: var(--vb-track-title1);
+  line-height: 1.06;
+}
+.vb-title2 {
+  font-size: var(--vb-text-title2);
+  letter-spacing: var(--vb-track-title2);
+  line-height: 1.1;
+}
+.vb-title3 {
+  font-size: var(--vb-text-title3);
+  letter-spacing: var(--vb-track-title3);
+  line-height: 1.2;
+}
+.vb-lead {
+  font-size: clamp(19px, 1.6vw, var(--vb-text-lead));
+  color: var(--vb-umber);
+  max-width: 680px;
+  line-height: 1.45;
+}
+.vb-muted {
+  color: var(--vb-taupe);
+}
+.vb-small {
+  font-size: var(--vb-text-subhead);
+  letter-spacing: 0;
+}
+.vb-footnote {
+  font-size: var(--vb-text-footnote);
+  letter-spacing: 0;
+  color: var(--vb-taupe);
+}
+.vb-stack > * + * {
+  margin-top: var(--vb-space-4);
+}
+
+/* Sections ---------------------------------------------------------------- */
+.vb-section {
+  padding-block: var(--vb-space-24);
+}
+.vb-band {
+  background: var(--vb-sand);
+  padding-block: 88px;
+}
+.vb-white {
+  background: var(--vb-white);
+}
+.vb-dark {
+  background: var(--vb-ink);
+  color: var(--vb-ivory);
+}
+@media (max-width: 599px) {
+  .vb-section {
+    padding-block: var(--vb-space-12);
+  }
+  .vb-band {
+    padding-block: 44px;
+  }
+}
+.vb-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--vb-space-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--vb-space-6);
+}
+
+/* Buttons and links --------------------------------------------------------- */
+.vb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vb-space-2);
+  min-height: var(--vb-control-h);
+  padding: 0 22px;
+  border: 1px solid var(--vb-ink);
+  border-radius: 0;
+  background: var(--vb-ink);
+  color: var(--vb-ivory);
+  font-size: var(--vb-text-callout);
+  font-weight: var(--vb-weight-medium);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--vb-dur-fast) var(--vb-ease),
+    color var(--vb-dur-fast) var(--vb-ease),
+    border-color var(--vb-dur-fast) var(--vb-ease);
+}
+.vb-btn:hover {
+  background: var(--vb-charcoal);
+  border-color: var(--vb-charcoal);
+  color: var(--vb-ivory);
+}
+.vb-btn--secondary {
+  background: transparent;
+  color: var(--vb-ink);
+}
+.vb-btn--secondary:hover {
+  background: transparent;
+  border-color: var(--vb-ink);
+  color: var(--vb-brass);
+}
+.vb-btn--danger {
+  background: transparent;
+  border-color: var(--vb-status-cancelled);
+  color: var(--vb-status-cancelled);
+}
+.vb-btn--danger:hover {
+  background: var(--vb-status-cancelled-bg);
+  border-color: var(--vb-status-cancelled);
+  color: var(--vb-status-cancelled);
+}
+.vb-btn--on-dark {
+  background: var(--vb-ivory);
+  border-color: var(--vb-ivory);
+  color: var(--vb-ink);
+}
+.vb-btn--on-dark:hover {
+  background: var(--vb-white);
+  border-color: var(--vb-white);
+  color: var(--vb-brass);
+}
+.vb-btn--lg {
+  min-height: var(--vb-control-h-lg);
+  padding: 0 28px;
+  font-size: 17px;
+}
+.vb-btn--block {
+  display: flex;
+  width: 100%;
+}
+.vb-btn--sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: var(--vb-text-subhead);
+}
+.vb-btn:disabled,
+.vb-btn[aria-disabled='true'] {
+  background: var(--vb-mist);
+  border-color: var(--vb-mist);
+  color: var(--vb-taupe);
+  cursor: not-allowed;
+}
+.vb-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vb-space-3);
+}
+.vb-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: var(--vb-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+.vb-link:hover {
+  color: var(--vb-brass);
+}
+.vb-dark .vb-link:hover {
+  color: var(--vb-brass-light);
+}
+
+/* Form fields ------------------------------------------------------------------ */
+.vb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--vb-space-5) var(--vb-space-4);
+}
+.vb-form-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.vb-span-2 {
+  grid-column: 1 / -1;
+}
+@media (max-width: 599px) {
+  .vb-form-grid,
+  .vb-form-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+.vb-field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.vb-label {
+  font-size: var(--vb-text-subhead);
+  font-weight: var(--vb-weight-medium);
+  letter-spacing: 0;
+}
+.vb-input,
+.vb-select,
+.vb-textarea {
+  width: 100%;
+  min-height: var(--vb-input-h);
+  padding: 10px 12px;
+  border: 1px solid var(--vb-stone);
+  border-radius: 0;
+  background: var(--vb-white);
+  font-size: 16px;
+  color: var(--vb-ink);
+  appearance: none;
+}
+.vb-select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231F1D1A' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.vb-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.vb-input:focus,
+.vb-select:focus,
+.vb-textarea:focus {
+  outline: var(--vb-focus);
+  outline-offset: 2px;
+  border-color: var(--vb-ink);
+}
+.vb-input[aria-invalid='true'],
+.vb-select[aria-invalid='true'],
+.vb-textarea[aria-invalid='true'] {
+  border: 2px solid var(--vb-status-cancelled);
+  padding: 9px 11px;
+}
+.vb-hint {
+  font-size: var(--vb-text-footnote);
+  color: var(--vb-taupe);
+  letter-spacing: 0;
+}
+.vb-error {
+  font-size: var(--vb-text-footnote);
+  color: var(--vb-status-cancelled);
+  letter-spacing: 0;
+}
+
+/* Checkbox ------------------------------------------------------------------- */
+.vb-check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--vb-space-3);
+  cursor: pointer;
+  font-size: var(--vb-text-callout);
+}
+.vb-check input {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  border: 1px solid var(--vb-ink);
+  background: var(--vb-white);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.vb-check input:checked {
+  background: var(--vb-ink);
+}
+.vb-check input:checked::after {
+  content: '';
+  width: 9px;
+  height: 5px;
+  border-left: 1.6px solid var(--vb-ivory);
+  border-bottom: 1.6px solid var(--vb-ivory);
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+/* Choice card (radio) --------------------------------------------------------- */
+.vb-choices {
+  display: grid;
+  gap: var(--vb-space-2);
+}
+.vb-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--vb-space-4);
+  padding: 18px 16px;
+  border: 1px solid var(--vb-hairline);
+  background: var(--vb-white);
+  cursor: pointer;
+  transition: border-color var(--vb-dur-fast) var(--vb-ease);
+}
+.vb-choice:hover {
+  border-color: var(--vb-stone);
+}
+.vb-choice:has(input:checked) {
+  border: 2px solid var(--vb-ink);
+  padding: 17px 15px;
+}
+.vb-choice:has(input:focus-visible) {
+  outline: var(--vb-focus);
+  outline-offset: 2px;
+}
+.vb-choice:has(input:disabled) {
+  background: var(--vb-ivory);
+  color: var(--vb-stone);
+  cursor: not-allowed;
+}
+.vb-choice input[type='radio'] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  border: 1px solid var(--vb-stone);
+  border-radius: 50%;
+  background: var(--vb-white);
+}
+.vb-choice input[type='radio']:checked {
+  border: 5px solid var(--vb-ink);
+}
+.vb-choice input[type='checkbox'] {
+  margin-top: 2px;
+}
+.vb-choice__title {
+  font-weight: var(--vb-weight-semibold);
+  font-size: var(--vb-text-callout);
+}
+.vb-choice__title span {
+  font-weight: var(--vb-weight-regular);
+}
+.vb-choice__desc {
+  font-size: var(--vb-text-subhead);
+  color: var(--vb-taupe);
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.vb-choice:has(input:disabled) .vb-choice__desc {
+  color: var(--vb-stone);
+}
+.vb-choice__aside {
+  font-size: var(--vb-text-callout);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Stepper and segmented ---------------------------------------------------------- */
+.vb-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vb-space-3);
+}
+.vb-stepper button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--vb-ink);
+  background: var(--vb-white);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  position: relative;
+}
+.vb-stepper button::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.vb-stepper button:disabled {
+  border-color: var(--vb-mist);
+  color: var(--vb-stone);
+  cursor: not-allowed;
+}
+.vb-stepper output {
+  min-width: 3ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.vb-seg {
+  display: inline-flex;
+  border: 1px solid var(--vb-ink);
+}
+.vb-seg button,
+.vb-seg a {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--vb-white);
+  color: var(--vb-ink);
+  font-size: var(--vb-text-subhead);
+  font-weight: var(--vb-weight-medium);
+  letter-spacing: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.vb-seg [aria-pressed='true'],
+.vb-seg [aria-current='true'] {
+  background: var(--vb-ink);
+  color: var(--vb-ivory);
+}
+
+/* Status badges --------------------------------------------------------------- */
+.vb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: var(--vb-text-footnote);
+  font-weight: var(--vb-weight-medium);
+  letter-spacing: 0;
+  white-space: nowrap;
+  background: var(--vb-status-pending-bg);
+  color: var(--vb-status-pending);
+}
+.vb-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vb-badge--confirmed {
+  background: var(--vb-status-confirmed-bg);
+  color: var(--vb-status-confirmed);
+}
+.vb-badge--cancelled,
+.vb-badge--declined {
+  background: var(--vb-status-cancelled-bg);
+  color: var(--vb-status-cancelled);
+}
+.vb-badge--completed {
+  background: var(--vb-status-completed-bg);
+  color: var(--vb-status-completed);
+}
+.vb-badge--expired {
+  background: var(--vb-status-expired-bg);
+  color: var(--vb-status-expired);
+}
+.vb-tag {
+  display: inline-flex;
+  padding: 2px 9px;
+  border: 1px solid var(--vb-status-confirmed);
+  color: var(--vb-status-confirmed);
+  font-size: var(--vb-text-footnote);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.vb-tag--off {
+  border-color: var(--vb-hairline);
+  background: var(--vb-sand);
+  color: var(--vb-taupe);
+  text-decoration: line-through;
+}
+
+/* Panels and summaries ------------------------------------------------------------ */
+.vb-panel {
+  background: var(--vb-white);
+  border: var(--vb-border);
+  padding: var(--vb-space-6);
+}
+.vb-panel--lg {
+  padding: var(--vb-space-8);
+}
+.vb-rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--vb-text-callout);
+}
+.vb-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--vb-space-4);
+}
+.vb-rows dt {
+  color: var(--vb-taupe);
+}
+.vb-rows dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vb-rows .vb-rows__total {
+  border-top: 1px solid var(--vb-ink);
+  padding-top: 12px;
+  margin-top: 4px;
+  font-weight: var(--vb-weight-semibold);
+}
+.vb-rows .vb-rows__total dt {
+  color: var(--vb-ink);
+}
+
+/* Progress steps ------------------------------------------------------------------- */
+.vb-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--vb-border);
+}
+.vb-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0 14px;
+  font-size: var(--vb-text-subhead);
+  color: var(--vb-taupe);
+  letter-spacing: 0;
+  margin-bottom: -1px;
+}
+.vb-steps__n {
+  display: inline-grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--vb-stone);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.vb-steps .is-done {
+  color: var(--vb-ink);
+}
+.vb-steps .is-done .vb-steps__n {
+  border-color: var(--vb-sand);
+  background: var(--vb-sand);
+}
+.vb-steps .is-current {
+  color: var(--vb-ink);
+  font-weight: var(--vb-weight-semibold);
+  border-bottom: 2px solid var(--vb-ink);
+}
+.vb-steps .is-current .vb-steps__n {
+  background: var(--vb-ink);
+  border-color: var(--vb-ink);
+  color: var(--vb-ivory);
+}
+@media (max-width: 599px) {
+  .vb-steps__label {
+    display: none;
+  }
+  .vb-steps .is-current .vb-steps__label {
+    display: inline;
+  }
+}
+
+/* Timeline -------------------------------------------------------------------------- */
+.vb-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  position: relative;
+  font-size: var(--vb-text-callout);
+}
+.vb-timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--vb-hairline);
+}
+.vb-timeline li {
+  position: relative;
+  padding-left: 28px;
+}
+.vb-timeline li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--vb-stone);
+  background: var(--vb-white);
+}
+.vb-timeline .is-done::before {
+  background: var(--vb-ink);
+  border-color: var(--vb-ink);
+}
+.vb-timeline .is-current::before {
+  background: var(--vb-brass-light);
+  border-color: var(--vb-brass);
+}
+.vb-timeline small {
+  display: block;
+  color: var(--vb-taupe);
+  font-size: var(--vb-text-footnote);
+  letter-spacing: 0;
+}
+
+/* Photo placeholders --------------------------------------------------------------- */
+.vb-photo {
+  position: relative;
+  background: var(--vb-charcoal);
+  color: var(--vb-ivory);
+  overflow: hidden;
+}
+.vb-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 80% 0%, rgba(201, 168, 119, 0.16), transparent 60%),
+    linear-gradient(180deg, transparent 55%, rgba(31, 29, 26, 0.35));
+  pointer-events: none;
+}
+.vb-photo__caption {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 1;
+  font-size: var(--vb-text-footnote);
+  letter-spacing: 0;
+}
+.vb-photo--light {
+  color: var(--vb-umber);
+}
+.vb-photo--light::after {
+  background: radial-gradient(120% 80% at 80% 0%, rgba(255, 255, 255, 0.35), transparent 60%);
+}
+
+/* Alert ----------------------------------------------------------------------------- */
+.vb-alert {
+  display: flex;
+  gap: var(--vb-space-3);
+  padding: 14px 16px;
+  background: var(--vb-sand);
+  border: 1px solid var(--vb-hairline);
+  font-size: var(--vb-text-callout);
+}
+.vb-alert--warn {
+  background: var(--vb-status-pending-bg);
+  color: var(--vb-status-pending);
+  border-color: transparent;
+}
+.vb-alert--error {
+  background: var(--vb-status-cancelled-bg);
+  color: var(--vb-status-cancelled);
+  border-color: transparent;
+}
+.vb-alert--ok {
+  background: var(--vb-status-confirmed-bg);
+  color: var(--vb-status-confirmed);
+  border-color: transparent;
+}
+
+/* Tables -------------------------------------------------------------------------------- */
+.vb-table-wrap {
+  overflow-x: auto;
+  background: var(--vb-white);
+  border: var(--vb-border);
+}
+.vb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--vb-text-callout);
+}
+.vb-table th {
+  text-align: left;
+  font-size: var(--vb-text-footnote);
+  font-weight: var(--vb-weight-medium);
+  color: var(--vb-umber);
+  letter-spacing: 0;
+  padding: 12px;
+  border-bottom: 1px solid var(--vb-ink);
+  white-space: nowrap;
+}
+.vb-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--vb-sand);
+  vertical-align: middle;
+}
+.vb-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.vb-table .num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vb-table--rows tbody tr {
+  cursor: pointer;
+}
+.vb-table--rows tbody tr:hover td {
+  background: var(--vb-ivory);
+}
+
+/* Check list -------------------------------------------------------------------------- */
+.vb-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  column-gap: var(--vb-space-10);
+}
+.vb-checklist li {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--vb-sand);
+  font-size: var(--vb-text-callout);
+}
+.vb-checklist li::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 6px;
+  margin-top: 6px;
+  border-left: 1.6px solid var(--vb-brass);
+  border-bottom: 1.6px solid var(--vb-brass);
+  transform: rotate(-45deg);
+}
+
+/* Skeleton ---------------------------------------------------------------------------- */
+.vb-skeleton {
+  background: linear-gradient(90deg, var(--vb-sand), var(--vb-ivory), var(--vb-sand));
+  background-size: 200% 100%;
+  animation: vb-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes vb-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Booking flow layout --------------------------------------------------------------------- */
+.vb-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--vb-space-8);
+  align-items: start;
+  padding-block: var(--vb-space-8) var(--vb-space-24);
+}
+.vb-flow__aside {
+  position: sticky;
+  top: var(--vb-space-6);
+}
+@media (max-width: 859px) {
+  .vb-flow {
+    grid-template-columns: 1fr;
+    padding-bottom: 160px;
+  }
+  .vb-flow__aside {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 20;
+  }
+  .vb-flow__aside .vb-panel {
+    border-width: 1px 0 0;
+    padding: var(--vb-space-4) var(--vb-gutter);
+    box-shadow: 0 -8px 24px rgba(31, 29, 26, 0.08);
+  }
+  .vb-flow__aside .vb-hide-compact {
+    display: none;
+  }
+  .vb-flow__aside .vb-show-compact {
+    display: block;
+  }
+}
+
+.vb-show-compact {
+  display: none;
+}
+
+/* Demo ribbon ----------------------------------------------------------------------- */
+.vb-demo-note {
+  background: var(--vb-brass);
+  color: var(--vb-white);
+  font-size: var(--vb-text-footnote);
+  letter-spacing: 0;
+  text-align: center;
+  padding: 6px var(--vb-gutter);
+}
+.vb-demo-note a,
+.vb-demo-note button {
+  color: inherit;
+}

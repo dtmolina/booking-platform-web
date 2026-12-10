@@ -14,7 +14,6 @@
 }
 .utility a {
   color: var(--vb-mist);
-  text-decoration: none;
 }
 .utility a:hover {
   color: var(--vb-brass-light);
@@ -37,9 +36,10 @@
   text-decoration: none;
 }
 .name {
-  font-size: var(--vb-text-title3);
+  white-space: nowrap;
+  font-size: 24px;
   font-weight: var(--vb-weight-semibold);
-  letter-spacing: var(--vb-track-title3);
+  letter-spacing: -0.02em;
   line-height: 1.1;
 }
 .meta {
@@ -47,27 +47,49 @@
   color: var(--vb-taupe);
   letter-spacing: 0;
 }
+.small {
+  font-size: var(--vb-text-subhead);
+  letter-spacing: 0;
+}
+.small a {
+  text-decoration: none;
+}
 
-.cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--vb-control-h);
-  padding-inline: 22px;
-  background: var(--vb-ink);
-  color: var(--vb-ivory);
-  font-size: var(--vb-text-callout);
+.tabs {
+  display: flex;
+  gap: var(--vb-space-6);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs a {
+  padding: 10px 0 12px;
+  font-size: var(--vb-text-subhead);
   font-weight: var(--vb-weight-medium);
+  letter-spacing: 0;
+  color: var(--vb-umber);
   text-decoration: none;
   white-space: nowrap;
-  transition: background var(--vb-dur-fast) var(--vb-ease);
+  border-bottom: 2px solid transparent;
 }
-.cta:hover {
-  background: var(--vb-charcoal);
-  color: var(--vb-ivory);
+.tabs a:hover {
+  color: var(--vb-ink);
+}
+.tabs a[aria-current='true'] {
+  color: var(--vb-ink);
+  border-bottom-color: var(--vb-ink);
 }
 
 @media (max-width: 599px) {
   .meta {
+    display: none;
+  }
+  .propertyInner {
+    min-height: 64px;
+  }
+  .name {
+    font-size: 20px;
+  }
+  .helpLabel {
     display: none;
   }
 }

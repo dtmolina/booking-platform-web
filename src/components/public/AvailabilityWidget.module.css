@@ -1,0 +1,102 @@
+.widget {
+  display: grid;
+  gap: var(--vb-space-4);
+  background: var(--vb-white);
+  border: var(--vb-border);
+  padding: var(--vb-space-6);
+}
+.floating {
+  position: relative;
+  z-index: 2;
+  margin-top: -112px;
+  box-shadow: var(--vb-shadow-float);
+}
+.compact {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--vb-space-4);
+  flex-wrap: wrap;
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(180px, 1.1fr);
+  border: var(--vb-border);
+  background: var(--vb-white);
+}
+.cell {
+  display: grid;
+  gap: 4px;
+  align-content: center;
+  padding: 12px 16px;
+  border-right: var(--vb-border);
+  min-height: 64px;
+}
+.cell label,
+.cellLabel {
+  font-size: var(--vb-text-footnote);
+  font-weight: var(--vb-weight-medium);
+  color: var(--vb-taupe);
+  letter-spacing: 0;
+}
+.cell input,
+.cell select {
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  font-size: 16px;
+  min-height: 28px;
+  border-bottom: 1px solid transparent;
+  width: 100%;
+}
+.cell input:focus,
+.cell select:focus {
+  outline: none;
+  border-bottom-color: var(--vb-ink);
+}
+.cell input[aria-invalid='true'] {
+  border-bottom: 2px solid var(--vb-status-cancelled);
+}
+.submit {
+  min-height: 64px;
+  border: 0;
+  background: var(--vb-ink);
+  color: var(--vb-ivory);
+  font-size: 17px;
+  font-weight: var(--vb-weight-medium);
+  cursor: pointer;
+  transition: background var(--vb-dur-fast) var(--vb-ease);
+}
+.submit:hover {
+  background: var(--vb-charcoal);
+}
+@media (max-width: 1023px) {
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cell {
+    border-bottom: var(--vb-border);
+  }
+  .submit {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 599px) {
+  .floating {
+    margin-top: -40px;
+  }
+  .widget {
+    padding: var(--vb-space-4);
+  }
+  .cells {
+    grid-template-columns: 1fr;
+  }
+  .cell {
+    border-right: 0;
+  }
+}

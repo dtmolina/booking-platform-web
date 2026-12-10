@@ -1,0 +1,16 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--vb-space-6) var(--vb-gutter);
+  background: var(--vb-sand);
+}
+.card {
+  width: 100%;
+  max-width: 420px;
+}
+.brand {
+  font-weight: var(--vb-weight-semibold);
+  font-size: 19px;
+  text-decoration: none;
+}

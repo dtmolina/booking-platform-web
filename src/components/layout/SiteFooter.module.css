@@ -18,7 +18,7 @@
 }
 .footer a {
   color: var(--vb-mist);
-  text-decoration: none;
+  text-underline-offset: 4px;
 }
 .footer a:hover {
   color: var(--vb-brass-light);
@@ -29,7 +29,7 @@
   font-size: var(--vb-text-callout);
 }
 .heading {
-  color: var(--vb-ivory);
+  color: var(--vb-brass-light);
   font-weight: var(--vb-weight-medium);
 }
 .muted {

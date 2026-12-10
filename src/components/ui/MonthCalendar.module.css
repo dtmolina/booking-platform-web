@@ -1,0 +1,148 @@
+.cal {
+  display: grid;
+  gap: var(--vb-space-5);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav {
+  display: flex;
+  gap: 8px;
+}
+.nav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--vb-ink);
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+}
+.nav button:disabled {
+  border-color: var(--vb-mist);
+  color: var(--vb-stone);
+  cursor: not-allowed;
+}
+.grid {
+  display: grid;
+  gap: 4px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.dow {
+  text-align: center;
+  font-size: var(--vb-text-footnote);
+  color: var(--vb-umber);
+  padding-bottom: 4px;
+}
+.day {
+  display: grid;
+  align-content: space-between;
+  width: 100%;
+  min-height: 68px;
+  padding: 8px;
+  border: var(--vb-border);
+  background: var(--vb-white);
+  text-align: left;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.day:hover {
+  border-color: var(--vb-ink);
+}
+.num {
+  font-size: var(--vb-text-subhead);
+}
+.label {
+  font-size: 11px;
+  color: var(--vb-taupe);
+  letter-spacing: 0;
+}
+.limited {
+  box-shadow: inset 0 -3px 0 var(--vb-brass-light);
+}
+.booked,
+.closed {
+  background: var(--vb-sand);
+  border-color: var(--vb-sand);
+  color: var(--vb-stone);
+  cursor: not-allowed;
+}
+.booked .num,
+.booked .label,
+.closed .num,
+.closed .label {
+  color: var(--vb-stone);
+  text-decoration: line-through;
+}
+.past {
+  background: transparent;
+  color: var(--vb-mist);
+  border-color: var(--vb-sand);
+  cursor: not-allowed;
+}
+.past .label {
+  color: var(--vb-mist);
+}
+.booked:hover,
+.closed:hover,
+.past:hover {
+  border-color: var(--vb-sand);
+}
+.selected,
+.selected:hover {
+  background: var(--vb-ink);
+  border-color: var(--vb-ink);
+  color: var(--vb-ivory);
+  box-shadow: none;
+}
+.selected .label {
+  color: var(--vb-mist);
+}
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vb-space-5);
+  font-size: var(--vb-text-footnote);
+  color: var(--vb-umber);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.kOpen {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--vb-ink);
+  background: var(--vb-white);
+}
+.kLimited {
+  border-bottom: 3px solid var(--vb-brass-light);
+}
+.kBooked {
+  text-decoration: line-through;
+  color: var(--vb-stone);
+}
+.kSel {
+  background: var(--vb-ink);
+  color: var(--vb-ivory);
+  font-size: 11px;
+  padding: 1px 4px;
+}
+@media (max-width: 599px) {
+  .day {
+    min-height: 48px;
+    padding: 6px;
+  }
+  .label {
+    display: none;
+  }
+}

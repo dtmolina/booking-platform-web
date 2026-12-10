@@ -1,0 +1,46 @@
+.main {
+  display: grid;
+  gap: var(--vb-space-6);
+  min-width: 0;
+}
+.calSkeleton {
+  height: 520px;
+}
+.sessions {
+  display: grid;
+  gap: var(--vb-space-4);
+  margin-top: var(--vb-space-4);
+}
+.rows {
+  margin-top: var(--vb-space-5);
+}
+.cta {
+  margin-block: var(--vb-space-6) var(--vb-space-3);
+}
+.back {
+  margin-top: var(--vb-space-4);
+}
+.formSection {
+  display: grid;
+  gap: var(--vb-space-5);
+}
+.formSection + .formSection {
+  margin-top: var(--vb-space-10);
+}
+.extraTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--vb-space-3);
+}
+.terms {
+  display: grid;
+  gap: var(--vb-space-3);
+}
+.summaryHead {
+  margin-bottom: var(--vb-space-5);
+}
+@media (max-width: 859px) {
+  .cta {
+    margin-block: var(--vb-space-3) 0;
+  }
+}
