@@ -1,0 +1,22 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--vb-space-16);
+  align-items: start;
+}
+.placeholder {
+  display: grid;
+  gap: var(--vb-space-2);
+  padding: var(--vb-space-8);
+  border: 1px dashed var(--vb-mist);
+}
+.cancelBox {
+  padding-top: var(--vb-space-4);
+  border-top: var(--vb-border);
+}
+@media (max-width: 599px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--vb-space-8);
+  }
+}

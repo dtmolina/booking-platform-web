@@ -1,0 +1,56 @@
+.hero {
+  position: relative;
+  min-height: clamp(420px, 52vw, 600px);
+  background: var(--vb-charcoal);
+  color: var(--vb-ivory);
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--vb-dur-slide) var(--vb-ease);
+}
+.slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 75% 10%, rgba(201, 168, 119, 0.22), transparent 60%),
+    linear-gradient(180deg, transparent 50%, rgba(31, 29, 26, 0.45));
+}
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 148px;
+  display: grid;
+  gap: var(--vb-space-4);
+}
+.caption {
+  font-size: var(--vb-text-footnote);
+  font-weight: var(--vb-weight-medium);
+  letter-spacing: 0;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--vb-space-3);
+  font-size: var(--vb-text-subhead);
+}
+.nav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--vb-ivory);
+  background: transparent;
+  color: var(--vb-ivory);
+  cursor: pointer;
+  font-size: 18px;
+}
+.nav button:hover {
+  background: rgba(246, 243, 238, 0.12);
+}
+@media (max-width: 599px) {
+  .controls {
+    bottom: 64px;
+  }
+}

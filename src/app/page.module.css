@@ -1,27 +1,107 @@
-.main {
-  padding-block: var(--vb-space-24);
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--vb-space-8) var(--vb-space-24);
+  padding-block: var(--vb-space-16) var(--vb-space-24);
+  align-items: end;
 }
-.eyebrow {
-  color: var(--vb-brass);
-  font-size: var(--vb-text-subhead);
-  font-weight: var(--vb-weight-semibold);
-  letter-spacing: 0;
-  margin-bottom: var(--vb-space-4);
+.intro h1 {
+  margin-top: var(--vb-space-2);
 }
-.title {
-  font-size: var(--vb-text-display);
-  letter-spacing: var(--vb-track-display);
-  font-weight: 700;
-  max-width: 14ch;
+.rating {
+  color: var(--vb-ink);
 }
-.lead {
-  margin-top: var(--vb-space-6);
-  max-width: 680px;
-  font-size: var(--vb-text-lead);
+.introSide {
+  display: grid;
+  gap: var(--vb-space-4);
+}
+.feature {
+  padding-block: var(--vb-space-16);
+}
+.featureInner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--vb-space-8) var(--vb-space-16);
+  align-items: center;
+}
+.flip > :first-child {
+  order: 2;
+}
+.featureText {
+  display: grid;
+  gap: var(--vb-space-4);
+  justify-items: start;
+  max-width: 520px;
+}
+.featureBody {
   color: var(--vb-umber);
 }
+.spaces {
+  padding-top: var(--vb-space-24);
+}
+.packages {
+  padding-block: 88px;
+}
+.offers {
+  display: grid;
+  gap: var(--vb-space-6);
+  margin-top: var(--vb-space-8);
+}
+.offer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  border: 1px solid var(--vb-charcoal);
+}
+.offer > :first-child {
+  min-height: 260px;
+}
+.offerText {
+  display: grid;
+  gap: var(--vb-space-3);
+  align-content: center;
+  justify-items: start;
+  padding: var(--vb-space-8);
+}
+.offerTitle {
+  font-size: 30px;
+  font-weight: var(--vb-weight-regular);
+  letter-spacing: -0.02em;
+}
+.offerBody {
+  color: var(--vb-on-dark-muted);
+  font-size: var(--vb-text-callout);
+  margin-bottom: var(--vb-space-2);
+}
+.h2 {
+  margin-bottom: var(--vb-space-6);
+}
+.dl {
+  display: grid;
+  gap: var(--vb-space-2);
+  margin: 0;
+  font-size: var(--vb-text-callout);
+}
+.dl div {
+  display: flex;
+  gap: var(--vb-space-2);
+}
+.dl dt {
+  color: var(--vb-taupe);
+}
+.dl dt::after {
+  content: ' ·';
+}
+.dl dd {
+  margin: 0;
+}
+.faq {
+  max-width: 900px;
+}
 @media (max-width: 599px) {
-  .main {
-    padding-block: var(--vb-space-12);
+  .flip > :first-child {
+    order: 0;
+  }
+  .intro {
+    padding-block: var(--vb-space-10) var(--vb-space-12);
   }
 }

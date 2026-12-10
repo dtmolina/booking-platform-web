@@ -1,11 +1,20 @@
 # Venue booking web
 
-Next.js web app for the venue booking demo: the public site (availability, space pages, booking request, status lookup) and the staff admin area. All business rules live in the API, [booking-platform-api](https://github.com/dtmolina/booking-platform-api).
+Next.js web app for the venue booking demo: the public site (availability, space pages, booking request, status lookup, viewings) and the staff admin area.
+
+## Demo mode (current)
+
+This build runs **without a backend**. All data lives in `src/lib/demo/`: sample spaces, rates and about 20 bookings are seeded into the browser's `localStorage` on first visit, and every action (new booking, hold, cancel, confirm, deposit, rate change, staff invite) updates that copy. Nothing is sent anywhere and no email goes out. Each browser has its own data; "Reset demo data" in the admin sidebar restores the seed.
+
+- Staff admin: `/admin`, demo account `admin@example.com` / `demo1234` (shown on the sign-in page). This is a demo gate, not security.
+- Demo bookings to look up at `/booking-status`: `EV-7K4M2Q` with `alex.morgan@example.com`.
+- The availability rules match the API: a booking holds its own space and session (full day overlaps both halves); only a confirmed booking blocks the other spaces that day (exclusive use); confirming declines other open requests on that date.
+
+When the API is ready, the functions in `src/lib/demo/store.ts` are the seam to replace with calls to `/api/v1`.
 
 ## Requirements
 
 - Node.js 26 (see `.nvmrc`)
-- The API running locally on port 4000
 
 ## Local setup
 
@@ -19,13 +28,13 @@ The browser only talks to this app. Requests to `/api/*` are forwarded to `API_O
 
 ## Scripts
 
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Development server |
+| Script                        | Purpose                                      |
+| ----------------------------- | -------------------------------------------- |
+| `npm run dev`                 | Development server                           |
 | `npm run build` / `npm start` | Production build (standalone output) and run |
-| `npm run lint` | ESLint with the Next.js rules |
-| `npm run typecheck` | TypeScript, no emit |
-| `npm test` | Vitest component and unit tests |
+| `npm run lint`                | ESLint with the Next.js rules                |
+| `npm run typecheck`           | TypeScript, no emit                          |
+| `npm test`                    | Vitest component and unit tests              |
 
 ## Design system
 

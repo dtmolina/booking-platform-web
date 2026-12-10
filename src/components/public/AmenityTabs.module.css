@@ -1,0 +1,27 @@
+.tabs {
+  display: flex;
+  gap: var(--vb-space-2);
+  border-bottom: var(--vb-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs button {
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font-size: var(--vb-text-callout);
+  font-weight: var(--vb-weight-medium);
+  color: var(--vb-umber);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tabs button[aria-selected='true'] {
+  color: var(--vb-ink);
+  font-weight: var(--vb-weight-semibold);
+  border-bottom-color: var(--vb-ink);
+}
+.panel {
+  padding-top: var(--vb-space-2);
+}

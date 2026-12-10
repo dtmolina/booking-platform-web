@@ -17,10 +17,14 @@ export function SiteFooter() {
         <nav aria-label="Plan">
           <p className={styles.heading}>Plan</p>
           <Link href="/availability">Check availability</Link>
+          <Link href="/viewings">Book a viewing</Link>
+          <Link href="/#packages">Packages</Link>
         </nav>
         <nav aria-label="Your booking">
           <p className={styles.heading}>Your booking</p>
           <Link href="/booking-status">Check booking status</Link>
+          <Link href="/#faq">Cancellation policy</Link>
+          <Link href="/#amenities">Accessibility</Link>
         </nav>
         <div>
           <p className={styles.heading}>Contact</p>
@@ -31,7 +35,9 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container">
-        <p className={styles.legal}>© {site.name}</p>
+        <p className={styles.legal}>
+          © {site.name} · Privacy · Terms · <Link href="/admin">Staff sign in</Link>
+        </p>
       </div>
     </footer>
   );
